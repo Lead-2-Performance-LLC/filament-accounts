@@ -36,10 +36,6 @@ class FilamentAccountsSaaSPlugin implements Plugin
                 ->tenantRegistration(CreateTeam::class);
         }
 
-        $pages = [
-            CreateTeam::class
-        ];
-
         $menuItems = [];
 
         if ($this->databaseNotifications) {

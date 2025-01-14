@@ -15,10 +15,7 @@ class CreateTeam extends RegisterTenant
         return [];
     }
 
-    public static function getCluster()
-    {
-
-    }
+    public static function getCluster() {}
 
     public static function getLabel(): string
     {
@@ -33,7 +30,7 @@ class CreateTeam extends RegisterTenant
                     ->avatar()
                     ->collection('avatar'),
                 TextInput::make('name')
-                    ->default(auth('accounts')->user()->teams()->count() > 0 ? null :auth('accounts')->user()->name . "'s Team"),
+                    ->default(auth('accounts')->user()->teams()->count() > 0 ? null : auth('accounts')->user()->name . "'s Team"),
             ]);
     }
 
