@@ -6,7 +6,7 @@ use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Illuminate\Support\Facades\Config;
 use Nwidart\Modules\Module;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class FilamentAccountsPlugin implements Plugin
 {
@@ -46,27 +46,27 @@ class FilamentAccountsPlugin implements Plugin
 
         if ($this->isActive) {
             $resources = [
-                Helpers::loadAccountResourceClass()
+                \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountResourceClass()
             ];
 
             if ($this->useRequests) {
-                $resources[] = Helpers::loadAccountRequestResourceClass();
+                $resources[] = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRequestResourceClass();
             }
 
             if ($this->useContactUs) {
-                $resources[] = Helpers::loadContactResourceClass();
+                $resources[] = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadContactResourceClass();
             }
 
             if ($this->useTeams) {
-                $resources[] = Helpers::loadTeamResourceClass();
+                $resources[] = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamResourceClass();
             }
 
             if ($this->useTypes) {
                 $panel->pages([
-                    Helpers::loadAccountTypePageClass(),
-                    Helpers::loadContactStatusPageClass(),
-                    Helpers::loadAccountRequestStatusPageClass(),
-                    Helpers::loadAccountRequestTypePageClass(),
+                    \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountTypePageClass(),
+                    \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadContactStatusPageClass(),
+                    \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRequestStatusPageClass(),
+                    \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRequestTypePageClass(),
                 ]);
             }
 

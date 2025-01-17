@@ -10,7 +10,7 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Filament\Forms;
 use Filament\Tables;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 use TomatoPHP\FilamentTypes\Components\TypeColumn;
 
 class AccountRequest extends Page implements HasTable, HasForms
@@ -75,7 +75,7 @@ class AccountRequest extends Page implements HasTable, HasForms
         ]);
 
         return $table
-            ->query(Helpers::loadAccountRequestModelClass()::query()->where('account_id', auth('accounts')->user()->id))
+            ->query(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRequestModelClass()::query()->where('account_id', auth('accounts')->user()->id))
             ->headerActions([
                 Tables\Actions\Action::make('create')
                     ->form($this->getRequestForm())

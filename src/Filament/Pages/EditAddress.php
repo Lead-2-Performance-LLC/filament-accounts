@@ -13,6 +13,7 @@ use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Filament\Tables;
+
 use TomatoPHP\FilamentLocations\Models\Location;
 
 class EditAddress extends Page implements HasForms, HasTable
@@ -40,7 +41,7 @@ class EditAddress extends Page implements HasForms, HasTable
     public function table(Table $table): Table
     {
         return $table
-            ->query(Location::query()->where('model_id', auth('accounts')->user()->id)->where('model_type',config('filament-accounts.model')))
+            ->query(Location::query()->where('model_id', auth('accounts')->user()->id)->where('model_type', \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()))
             ->columns([
                 Tables\Columns\TextColumn::make('area.name')
                     ->label(trans('filament-locations::messages.location.form.area_id'))
@@ -79,9 +80,7 @@ class EditAddress extends Page implements HasForms, HasTable
                     })
                     ->label(trans('filament-accounts::messages.locations.create'))
             ])
-            ->filters([
-
-            ])
+            ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make()->form($this->getLocationForm()),
                 Tables\Actions\DeleteAction::make(),
@@ -112,7 +111,7 @@ class EditAddress extends Page implements HasForms, HasTable
                     ->live(),
                 Select::make('city_id')
                     ->label(trans('filament-locations::messages.location.form.city_id'))
-                    ->options(function (Get $get){
+                    ->options(function (Get $get) {
                         return \TomatoPHP\FilamentLocations\Models\City::where('country_id', $get('country_id'))
                             ->get()
                             ->pluck('name', 'id')
@@ -124,7 +123,7 @@ class EditAddress extends Page implements HasForms, HasTable
                     ->live(),
                 Select::make('area_id')
                     ->label(trans('filament-locations::messages.location.form.area_id'))
-                    ->options(function (Get $get){
+                    ->options(function (Get $get) {
                         return \TomatoPHP\FilamentLocations\Models\Area::where('city_id', $get('city_id'))
                             ->get()
                             ->pluck('name', 'id')

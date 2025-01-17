@@ -11,7 +11,7 @@ use TomatoPHP\FilamentAccounts\Events\SendOTP;
 use TomatoPHP\FilamentAccounts\Events\AccountRegistered;
 use TomatoPHP\FilamentAccounts\Facades\FilamentAccounts;
 use App\Http\Controllers\Controller;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 /**
  *
@@ -37,7 +37,7 @@ class AuthController extends Controller
     {
         $this->guard = config('filament-accounts.guard');
         $this->otp = config('filament-accounts.required_otp');
-        $this->model = Helpers::loadAccountModelClass();
+        $this->model = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass();
         $this->loginBy = config('filament-accounts.login_by');
         $this->loginType = config('filament-accounts.login_by');
         $this->resource = config('filament-accounts.resource', null);
@@ -263,14 +263,14 @@ class AuthController extends Controller
     public function resend(Request $request): JsonResponse
     {
         $request->validate([
-            config('filament-accounts.login_by') => "required|exists:" . app(config('filament-accounts.model'))->getTable() . ",username",
+            config('filament-accounts.login_by') => "required|exists:" . app(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())->getTable() . ",username",
         ]);
 
-        $checkIfEx = config('filament-accounts.model')::where("username", $request->get(config('filament-accounts.login_by')))->first();
+        $checkIfEx = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::where("username", $request->get(config('filament-accounts.login_by')))->first();
         $checkIfEx->otp_code = substr(number_format(time() * rand(), 0, '', ''), 0, 6);
         $checkIfEx->save();
 
-        SendOTP::dispatch(config('filament-accounts.model'), $checkIfEx->id);
+        SendOTP::dispatch(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass(), $checkIfEx->id);
 
 
         /**
@@ -301,7 +301,7 @@ class AuthController extends Controller
             'otp_code' => 'required|string|max:6',
         ]);
 
-        $user = app(config('filament-accounts.model'))->where("username", $request->get(config('filament-accounts.login_by')))->first();
+        $user = app(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())->where("username", $request->get(config('filament-accounts.login_by')))->first();
 
         if ($user) {
             if ((!empty($user->otp_code)) && ($user->otp_code === $request->get('otp_code'))) {
@@ -358,7 +358,7 @@ class AuthController extends Controller
             'otp_code' => 'required|string|max:6',
         ]);
 
-        $user = app(config('filament-accounts.model'))->where("username", $request->get(config('filament-accounts.login_by')))->first();
+        $user = app(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())->where("username", $request->get(config('filament-accounts.login_by')))->first();
 
         if ($user) {
             if ((!empty($user->otp_code)) && ($user->otp_code === $request->get('otp_code'))) {
@@ -367,7 +367,7 @@ class AuthController extends Controller
                 $user->is_active = true;
                 $user->save();
 
-                AccountOTPCheck::dispatch(config('filament-accounts.model'), $user->id);
+                AccountOTPCheck::dispatch(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass(), $user->id);
 
                 /**
                  *  OTP is valid and the account has been activated.
@@ -417,15 +417,15 @@ class AuthController extends Controller
     public function reset(Request $request): JsonResponse
     {
         $request->validate([
-            config('filament-accounts.login_by') => "required|exists:" . app(config('filament-accounts.model'))->getTable() . ",username",
+            config('filament-accounts.login_by') => "required|exists:" . app(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())->getTable() . ",username",
         ]);
 
-        $checkIfActive = config('filament-accounts.model')::where("username", $request->get(config('filament-accounts.login_by')))->first();
+        $checkIfActive = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::where("username", $request->get(config('filament-accounts.login_by')))->first();
         if ($checkIfActive) {
             $checkIfActive->otp_code = substr(number_format(time() * rand(), 0, '', ''), 0, 6);
             $checkIfActive->save();
 
-            SendOTP::dispatch(config('filament-accounts.model'), $checkIfActive->id);
+            SendOTP::dispatch(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass(), $checkIfActive->id);
 
             /*
              *  OTP Send Success Using Service Provider.
@@ -482,11 +482,11 @@ class AuthController extends Controller
         } else {
             $request->validate([
                 'password' => "required|confirmed|min:6|max:191",
-                'otp_code' => 'required|string|max:6|exists:' . app(config('filament-accounts.model'))->getTable() . ',otp_code',
-                config('filament-accounts.login_by') => 'required|string|max:255|exists:' . app(config('filament-accounts.model'))->getTable() . ',username',
+                'otp_code' => 'required|string|max:6|exists:' . app(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())->getTable() . ',otp_code',
+                config('filament-accounts.login_by') => 'required|string|max:255|exists:' . app(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())->getTable() . ',username',
             ]);
 
-            $user = app(config('filament-accounts.model'))->where("username", $request->get(config('filament-accounts.login_by')))->first();
+            $user = app(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())->where("username", $request->get(config('filament-accounts.login_by')))->first();
 
             if ($user) {
                 if ((!empty($user->otp_code)) && ($user->otp_code === $request->get('otp_code'))) {

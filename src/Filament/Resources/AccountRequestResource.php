@@ -10,7 +10,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 use TomatoPHP\FilamentTypes\Components\TypeColumn;
 
 class AccountRequestResource extends Resource
@@ -22,7 +22,7 @@ class AccountRequestResource extends Resource
 
     public static function getModel(): string
     {
-        return Helpers::loadAccountRequestModelClass();
+        return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRequestModelClass();
     }
 
     public static function getNavigationGroup(): ?string

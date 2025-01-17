@@ -4,7 +4,7 @@ namespace TomatoPHP\FilamentAccounts\Import;
 
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class ImportAccounts implements ToCollection
 {
@@ -17,7 +17,7 @@ class ImportAccounts implements ToCollection
             if (str($row[0])->contains(trans('filament-accounts::messages.accounts.coulmns.id'))) {
                 continue;
             } else {
-                $account = Helpers::loadAccountModelClass()::query()->firstOrCreate([
+                $account = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::query()->firstOrCreate([
                     "email" => $row[2] ?? null,
                     "phone" => $row[3] ?? null,
                     "username" => $row[2] ?? null,

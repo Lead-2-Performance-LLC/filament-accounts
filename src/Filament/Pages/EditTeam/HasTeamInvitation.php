@@ -12,6 +12,7 @@ use Laravel\Jetstream\Events\InvitingTeamMember;
 use Laravel\Jetstream\Jetstream;
 use Laravel\Jetstream\Mail\TeamInvitation;
 
+
 trait HasTeamInvitation
 {
     public function getSendInvitationActions(): array
@@ -29,7 +30,7 @@ trait HasTeamInvitation
             ->requiresConfirmation()
             ->color('warning')
             ->label(trans('filament-accounts::messages.teams.actions.resend_invitation'))
-            ->action(function (array $arguments){
+            ->action(function (array $arguments) {
                 $this->resendTeamInvitation($arguments['invitation']);
             });
     }
@@ -42,9 +43,9 @@ trait HasTeamInvitation
 
             Mail::to($invitation->email)->send(new TeamInvitation($invitation));
 
-            $account = config('filament-accounts.model')::where('email', $invitation->email)->first();
+            $account = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::where('email', $invitation->email)->first();
 
-            if($account){
+            if ($account) {
                 Notification::make()
                     ->title(trans('filament-accounts::messages.teams.members.notifications.title'))
                     ->body(trans('filament-accounts::messages.teams.members.notifications.body', ['team' => $invitation->team->name]))
@@ -95,9 +96,9 @@ trait HasTeamInvitation
 
         Mail::to($email)->send(new TeamInvitation($invitation));
 
-        $account = config('filament-accounts.model')::where('email', $email)->first();
+        $account =  \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::where('email', $email)->first();
 
-        if($account){
+        if ($account) {
             Notification::make()
                 ->title(trans('filament-accounts::messages.teams.members.notifications.title'))
                 ->body(trans('filament-accounts::messages.teams.members.notifications.body', ['team' => $team->name]))
@@ -115,6 +116,5 @@ trait HasTeamInvitation
                 ])
                 ->sendToDatabase($account);
         }
-
     }
 }

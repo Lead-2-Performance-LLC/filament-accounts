@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use TomatoPHP\FilamentAccounts\Facades\FilamentAccounts;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class ProfileController extends Controller
 {
@@ -29,7 +29,7 @@ class ProfileController extends Controller
     {
         $this->guard = config('filament-accounts.guard');
         $this->otp = config('filament-accounts.required_otp');
-        $this->model = Helpers::loadAccountModelClass();
+        $this->model = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass();
         $this->loginBy = config('filament-accounts.login_by');
         $this->loginType = config('filament-accounts.login_by');
         $this->resource = config('filament-accounts.resource', null);

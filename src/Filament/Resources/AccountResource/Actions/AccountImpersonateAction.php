@@ -13,6 +13,6 @@ class AccountImpersonateAction
             ->guard('accounts')
             ->color('info')
             ->tooltip(trans('filament-accounts::messages.accounts.actions.impersonate'))
-            ->redirectTo( config('filament-accounts.features.impersonate.redirect'));
+            ->redirectTo(config('filament-accounts.features.impersonate.redirect'));
     }
 }

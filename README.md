@@ -179,7 +179,7 @@ now add this method to your plugin in `AdminPanelProvider.php`
 
 ## Use Filament Types
 
-you can use the types to manage your accounts types by install [Filament Types](https://github.com/tomatophp/filament-types) 
+you can use the types to manage your accounts types by install [Filament Types](https://github.com/tomatophp/filament-types)
 
 ```bash
 composer require tomatophp/filament-types
@@ -201,7 +201,7 @@ and allow `->useTypes()` on the plugin
 
 ### Use Notifications
 
-you need to install [Filament Alets](https://github.com/tomatophp/filament-alets) 
+you need to install [Filament Alets](https://github.com/tomatophp/filament-alets)
 
 ```bash
 composer require tomatophp/filament-alerts
@@ -223,7 +223,7 @@ and allow `->useNotifications()` on the plugin
 
 ### Use Account Locations
 
-you can use account locations by install [Filament Locations](https://github.com/tomatophp/filament-locations) 
+you can use account locations by install [Filament Locations](https://github.com/tomatophp/filament-locations)
 
 ```bash
 composer require tomatophp/filament-locations
@@ -234,7 +234,6 @@ after that install locations
 ```bash
 php artisan filament-locations:install
 ```
-
 
 and allow `->useLocations()` on the plugin
 
@@ -313,7 +312,6 @@ you can allow the contact us manager by using this code
     ->useContactUs()
 )
 ```
-
 
 ## Attach New Field To Accounts
 
@@ -405,12 +403,12 @@ just pass the account id to the column
 
 just install the package and you will get everything working, it supports some features ready to use:
 
-* Accounts
-* Locations
-* Contact Us
-* Send Notifications
-* Auth APIs
-* Send OTP Events
+- Accounts
+- Locations
+- Contact Us
+- Send Notifications
+- Auth APIs
+- Send OTP Events
 
 you can activate or deactivate any feature you want from the package config file.
 
@@ -441,7 +439,6 @@ on your main panel you must use login functions
         ->canBlocked()
 )
 ```
-
 
 now on your new panel just use this plugin
 
@@ -535,7 +532,6 @@ you can make your account manage the locations by using this code
 it will add Edit Locations menu to the tenant menu and the accounts can manage there locations
 
 ### Use Account Requests on SaaS Panel
-
 
 you can manage account requests by using this code
 
@@ -705,7 +701,7 @@ class AuthController extends Controller
     use Register;
     use Otp;
     use ResetPassword;
-    
+
     public string $guard = 'web';
     public bool $otp = true;
     public string $model = Account::class;
@@ -717,7 +713,7 @@ class AuthController extends Controller
     {
         $this->guard = config('filament-accounts.guard');
         $this->otp = config('filament-accounts.required_otp');
-        $this->model = config('filament-accounts.model');
+        $this->model = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass();
         $this->loginBy = config('filament-accounts.login_by');
         $this->loginType = config('filament-accounts.login_by');
         $this->resource = config('filament-accounts.resource', null);
@@ -750,7 +746,7 @@ class ProfileController extends Controller
     {
         $this->guard = config('filament-accounts.guard');
         $this->otp = config('filament-accounts.required_otp');
-        $this->model = config('filament-accounts.model');
+        $this->model = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass();
         $this->loginBy = config('filament-accounts.login_by');
         $this->loginType = config('filament-accounts.login_by');
         $this->resource = config('filament-accounts.resource', null);

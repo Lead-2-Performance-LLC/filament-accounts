@@ -4,7 +4,7 @@ namespace TomatoPHP\FilamentAccounts\Models;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 /**
  * @property integer $id
@@ -35,7 +35,7 @@ class AccountRequest extends Model
      */
     public function accountRequestMeta()
     {
-        return $this->hasMany(Helpers::loadAccountRequestMetaModelClass());
+        return $this->hasMany(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRequestMetaModelClass());
     }
 
     /**
@@ -43,7 +43,7 @@ class AccountRequest extends Model
      */
     public function account()
     {
-        return $this->belongsTo(Helpers::loadAccountModelClass());
+        return $this->belongsTo(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass());
     }
 
     /**

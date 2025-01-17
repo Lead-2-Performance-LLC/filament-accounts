@@ -14,7 +14,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use TomatoPHP\FilamentAccounts\Models\AccountsMeta;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 use TomatoPHP\FilamentLocations\Models\Location;
 
 /**
@@ -128,7 +128,7 @@ class Account extends Authenticatable implements HasMedia, HasAvatar
      */
     public function accountsMeta(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(Helpers::loadAccountMetaModelClass(), 'account_id', 'id');
+        return $this->hasMany(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountMetaModelClass(), 'account_id', 'id');
     }
 
 
@@ -170,7 +170,7 @@ class Account extends Authenticatable implements HasMedia, HasAvatar
      */
     public function requests(): HasMany
     {
-        $model = Helpers::loadAccountRequestModelClass();
+        $model = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRequestModelClass();
         return $this->hasMany($model, 'account_id', 'id');
     }
 }

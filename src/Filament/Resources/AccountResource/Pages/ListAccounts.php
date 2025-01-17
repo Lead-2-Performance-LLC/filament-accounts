@@ -26,7 +26,7 @@ class ListAccounts extends ManageRecords
                         $data['username'] = $data['email'];
                     }
 
-                    return config('filament-accounts.model')::query()->create($data);
+                    return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::query()->create($data);
                 }),
         ];
 

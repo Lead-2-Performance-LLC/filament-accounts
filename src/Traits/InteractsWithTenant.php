@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasTeams;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 trait InteractsWithTenant
 {
@@ -38,7 +38,7 @@ trait InteractsWithTenant
 
     public function latestTeam(): BelongsTo
     {
-        $model = Helpers::loadTeamModelClass();
+        $model = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamModelClass();
         return $this->belongsTo($model, 'current_team_id');
     }
 }

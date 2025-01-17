@@ -3,7 +3,7 @@
 namespace TomatoPHP\FilamentAccounts\Filament\Resources\AccountResource\Filters;
 
 use Filament\Tables;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 use TomatoPHP\FilamentHelpers\Contracts\FiltersBuilder;
 
 class AccountsFilters extends FiltersBuilder
@@ -23,7 +23,7 @@ class AccountsFilters extends FiltersBuilder
         }
 
         if (filament('filament-accounts')->useTeams) {
-            $team =  Helpers::loadTeamModelClass();
+            $team =  \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamModelClass();
             $filters[] = Tables\Filters\SelectFilter::make('teams')
                 ->label(trans('filament-accounts::messages.accounts.filters.teams'))
                 ->searchable()

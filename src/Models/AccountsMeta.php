@@ -4,7 +4,7 @@ namespace TomatoPHP\FilamentAccounts\Models;
 
 use GeneaLabs\LaravelModelCaching\CachedModel;
 use GeneaLabs\LaravelModelCaching\Traits\Cachable;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 /**
  * @property integer $id
@@ -36,6 +36,6 @@ class AccountsMeta extends CachedModel
      */
     public function account()
     {
-        return $this->belongsTo(Helpers::loadAccountModelClass());
+        return $this->belongsTo(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass());
     }
 }

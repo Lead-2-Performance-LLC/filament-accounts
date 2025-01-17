@@ -5,7 +5,7 @@ namespace TomatoPHP\FilamentAccounts\Filament\Resources\AccountResource\Actions;
 use Filament\Notifications\Notification;
 use Filament\Tables\Actions\Action;
 use Filament\Forms;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class AccountTeamsAction
 {
@@ -26,7 +26,7 @@ class AccountTeamsAction
                         ->preload()
                         ->required()
                         ->relationship('teams', 'name')
-                        ->options(Helpers::loadTeamModelClass()::query()->pluck('name', 'id')->toArray())
+                        ->options(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamModelClass()::query()->pluck('name', 'id')->toArray())
                 ];
             })
             ->action(function (array $data, $record) {

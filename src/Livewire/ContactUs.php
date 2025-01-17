@@ -13,7 +13,7 @@ use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class ContactUs extends Component implements HasForms, HasActions
 {
@@ -62,7 +62,7 @@ class ContactUs extends Component implements HasForms, HasActions
             ->label(trans('filament-accounts::messages.contact-us.label'))
             ->action(function (array $data) {
                 // Send email to admin
-                Helpers::loadContactModelClass()::query()->create($data);
+                \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadContactModelClass()::query()->create($data);
 
                 Notification::make()
                     ->title(trans('filament-accounts::messages.contact-us.notification.title'))

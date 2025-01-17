@@ -11,7 +11,7 @@ use Laravel\Jetstream\Events\TeamUpdated;
 use Laravel\Jetstream\Team as JetStreamMembership;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class Team extends JetStreamMembership implements HasMedia, HasAvatar
 {
@@ -63,6 +63,6 @@ class Team extends JetStreamMembership implements HasMedia, HasAvatar
      */
     public function owner(): BelongsTo
     {
-        return $this->belongsTo(Helpers::loadAccountModelClass(), 'account_id');
+        return $this->belongsTo(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass(), 'account_id');
     }
 }

@@ -21,7 +21,7 @@ class ExportAccounts implements FromCollection, WithHeadings
     public function collection()
     {
         $select = array_keys(collect($this->data['columns'])->filter(fn($item, $key) => !str($key)->contains('.'))->toArray());
-        return config('filament-accounts.model')::query()
+        return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::query()
             ->select($select)
             ->with('teams')
             ->get()

@@ -5,7 +5,7 @@ namespace TomatoPHP\FilamentAccounts\Http\Controllers\APIs;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use TomatoPHP\FilamentAccounts\Helpers\Response;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class ContactsController extends Controller
 {
@@ -20,7 +20,7 @@ class ContactsController extends Controller
             "message" => "required|string",
         ]);
 
-        $contact = Helpers::loadContactModelClass();
+        $contact = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadContactModelClass();
         $contact::query()->create($request->all());
 
         return Response::success("Your message has been sent successfully");

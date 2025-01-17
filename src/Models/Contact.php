@@ -3,7 +3,7 @@
 namespace TomatoPHP\FilamentAccounts\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 /**
  * @property integer $id
@@ -55,6 +55,6 @@ class Contact extends Model
      */
     public function contactsMeta()
     {
-        return $this->hasMany(Helpers::loadContactMetaModelClass());
+        return $this->hasMany(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadContactMetaModelClass());
     }
 }

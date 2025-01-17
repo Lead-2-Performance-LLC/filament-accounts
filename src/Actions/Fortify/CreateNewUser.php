@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 use Laravel\Jetstream\Jetstream;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class CreateNewUser implements CreatesNewUsers
 {
@@ -29,7 +29,7 @@ class CreateNewUser implements CreatesNewUsers
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        $account = Helpers::loadAccountModelClass();
+        $account = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass();
 
         return DB::transaction(function () use ($input, $account) {
             return tap($account::create([
@@ -49,7 +49,7 @@ class CreateNewUser implements CreatesNewUsers
      */
     protected function createTeam(Model $user): void
     {
-        $team = Helpers::loadTeamModelClass();
+        $team = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamModelClass();
         $user->ownedTeams()->save($team::forceCreate([
             'account_id' => $user->id,
             'name' => explode(' ', $user->name, 2)[0] . "'s Team",

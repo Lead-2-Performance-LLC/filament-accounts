@@ -8,7 +8,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 use TomatoPHP\FilamentTypes\Components\TypeColumn;
 
 class ContactResource extends Resource
@@ -19,7 +19,7 @@ class ContactResource extends Resource
 
     public static function getModel(): string
     {
-        return Helpers::loadContactModelClass();
+        return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadContactModelClass();
     }
 
     public static function getNavigationGroup(): ?string

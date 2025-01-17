@@ -15,7 +15,7 @@ use TomatoPHP\FilamentAccounts\Listeners\SwitchTeam;
 use TomatoPHP\FilamentAccounts\Livewire\ContactUs;
 use TomatoPHP\FilamentAccounts\Livewire\Otp;
 use TomatoPHP\FilamentAccounts\Livewire\SanctumTokens;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 use TomatoPHP\FilamentAlerts\Services\SendNotification;
 use TomatoPHP\FilamentTypes\Facades\FilamentTypes;
 
@@ -91,7 +91,7 @@ class FilamentAccountsServiceProvider extends ServiceProvider
                     ->message('Your OTP is ' . $user->otp_code)
                     ->type('info')
                     ->database(false)
-                    ->model(config('filament-accounts.model'))
+                    ->model(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())
                     ->id($user->id)
                     ->privacy('private')
                     ->icon('bx bx-user')
@@ -108,11 +108,15 @@ class FilamentAccountsServiceProvider extends ServiceProvider
             return new \TomatoPHP\FilamentAccounts\Services\BuildAuth();
         });
 
+        $this->app->bind('filament-accounts-helpers', function () {
+            return new \TomatoPHP\FilamentAccounts\Services\Helpers();
+        });
+
         if (class_exists(Jetstream::class)) {
-            Jetstream::useUserModel(Helpers::loadAccountModelClass());
-            Jetstream::useTeamModel(Helpers::loadTeamModelClass());
-            Jetstream::useMembershipModel(Helpers::loadTeamMembershipModelClass());
-            Jetstream::useTeamInvitationModel(Helpers::loadTeamInvitationModelClass());
+            Jetstream::useUserModel(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass());
+            Jetstream::useTeamModel(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamModelClass());
+            Jetstream::useMembershipModel(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamMembershipModelClass());
+            Jetstream::useTeamInvitationModel(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamInvitationModelClass());
             Jetstream::$registersRoutes = false;
             Fortify::$registersRoutes = false;
 

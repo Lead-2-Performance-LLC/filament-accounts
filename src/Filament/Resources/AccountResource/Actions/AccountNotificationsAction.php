@@ -28,9 +28,9 @@ class AccountNotificationsAction
                         ->required(),
                     Forms\Components\Select::make('template_id')
                         ->label(trans('filament-accounts::messages.accounts.notifications.template_id'))
-                        ->hidden(fn (Forms\Get $get) => !$get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => !$get('use_notification_template'))
                         ->searchable()
-                        ->validationAttribute('template_id','required|exists:notifications_templates,id')
+                        ->validationAttribute('template_id', 'required|exists:notifications_templates,id')
                         ->label(trans('filament-alerts::messages.notifications.form.template'))
                         ->options(
                             NotificationsTemplate::pluck('name', 'id')->toArray()
@@ -51,7 +51,7 @@ class AccountNotificationsAction
                                         ->maxLength(255),
                                     Forms\Components\TextInput::make('key')
                                         ->label(trans('filament-alerts::messages.templates.form.key'))
-                                        ->unique(table:'notifications_templates', column: 'key', ignoreRecord:true)
+                                        ->unique(table: 'notifications_templates', column: 'key', ignoreRecord: true)
                                         ->required()
                                         ->maxLength(255),
                                     Forms\Components\TextInput::make('title')
@@ -88,59 +88,58 @@ class AccountNotificationsAction
                         ->required(),
                     Forms\Components\SpatieMediaLibraryFileUpload::make('image')
                         ->label(trans('filament-accounts::messages.accounts.notifications.image'))
-                        ->hidden(fn (Forms\Get $get) => $get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => $get('use_notification_template'))
                         ->collection('images')
                         ->image(),
                     Forms\Components\TextInput::make('title')
                         ->label(trans('filament-accounts::messages.accounts.notifications.title'))
-                        ->hidden(fn (Forms\Get $get) => $get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => $get('use_notification_template'))
                         ->label(trans('filament-alerts::messages.templates.form.title'))
                         ->required()
                         ->maxLength(255),
                     Forms\Components\Textarea::make('body')
                         ->label(trans('filament-accounts::messages.accounts.notifications.body'))
-                        ->hidden(fn (Forms\Get $get) => $get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => $get('use_notification_template'))
                         ->label(trans('filament-alerts::messages.templates.form.body'))
                         ->columnSpanFull(),
                     Forms\Components\TextInput::make('url')
                         ->label(trans('filament-accounts::messages.accounts.notifications.url'))
-                        ->hidden(fn (Forms\Get $get) => $get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => $get('use_notification_template'))
                         ->label(trans('filament-alerts::messages.templates.form.url'))
                         ->url()
                         ->maxLength(255),
                     IconPicker::make('icon')
                         ->label(trans('filament-accounts::messages.accounts.notifications.icon'))
-                        ->hidden(fn (Forms\Get $get) => $get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => $get('use_notification_template'))
                         ->label(trans('filament-alerts::messages.templates.form.icon'))
                         ->default('heroicon-o-check-circle'),
                     Forms\Components\Select::make('type')
                         ->label(trans('filament-accounts::messages.accounts.notifications.type'))
-                        ->hidden(fn (Forms\Get $get) => $get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => $get('use_notification_template'))
                         ->label(trans('filament-alerts::messages.templates.form.type'))
                         ->options(collect(config('filament-alerts.types'))->pluck('name', 'id')->toArray())
                         ->default('success'),
                     Forms\Components\Select::make('providers')
                         ->label(trans('filament-accounts::messages.accounts.notifications.providers'))
-                        ->hidden(fn (Forms\Get $get) => $get('use_notification_template'))
+                        ->hidden(fn(Forms\Get $get) => $get('use_notification_template'))
                         ->label(trans('filament-alerts::messages.templates.form.providers'))
                         ->multiple()
                         ->options(collect(config('filament-alerts.providers'))->pluck('name', 'id')->toArray()),
                 ];
             })
-            ->action(function (array $data, $record){
-                if($data['use_notification_template']){
+            ->action(function (array $data, $record) {
+                if ($data['use_notification_template']) {
                     $template = NotificationsTemplate::find($data['template_id']);
-                    if($template){
+                    if ($template) {
                         SendNotification::make($template->providers)
                             ->title($template->title)
                             ->template($template->key)
                             ->database(in_array('database', $template->providers))
                             ->privacy('private')
-                            ->model(config('filament-accounts.model'))
+                            ->model(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())
                             ->id($record->id)
                             ->fire();
-                    }
-                    else {
+                    } else {
                         SendNotification::make($data['providers'])
                             ->title($data['title'])
                             ->message($data['message'])
@@ -149,7 +148,7 @@ class AccountNotificationsAction
                             ->url($data['url'])
                             ->database(in_array('database', $data['providers']))
                             ->privacy('private')
-                            ->model(config('filament-accounts.model'))
+                            ->model(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass())
                             ->id($record->id)
                             ->fire();
                     }

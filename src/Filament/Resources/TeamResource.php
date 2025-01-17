@@ -9,7 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class TeamResource extends Resource
 {
@@ -19,7 +19,7 @@ class TeamResource extends Resource
 
     public static function getModel(): string
     {
-        return Helpers::loadTeamModelClass();
+        return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamModelClass();
     }
 
     public static function getLabel(): ?string

@@ -22,7 +22,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use TomatoPHP\FilamentAccounts\Events\SendOTP;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class Otp extends SimplePage implements HasForms, HasActions
 {
@@ -89,7 +89,7 @@ class Otp extends SimplePage implements HasForms, HasActions
             return null;
         }
 
-        $findAccountWithEmail = Helpers::loadAccountModelClass()::query()
+        $findAccountWithEmail = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::query()
             ->where('email', $this->data['email'])
             ->first();
 
@@ -100,7 +100,7 @@ class Otp extends SimplePage implements HasForms, HasActions
         $findAccountWithEmail->otp_code = rand(100000, 999999);
         $findAccountWithEmail->save();
 
-        event(new SendOTP(config('filament-accounts.model'), $findAccountWithEmail->id));
+        event(new SendOTP(\TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass(), $findAccountWithEmail->id));
 
         Notification::make()
             ->title('OTP Send')

@@ -18,7 +18,7 @@ use TomatoPHP\FilamentAccounts\Filament\Pages\CreateTeam;
 use TomatoPHP\FilamentAccounts\Filament\Pages\EditAddress;
 use TomatoPHP\FilamentAccounts\Filament\Pages\EditProfile;
 use TomatoPHP\FilamentAccounts\Filament\Pages\EditTeam;
-use TomatoPHP\FilamentAccounts\Services\Helpers;
+
 
 class FilamentAccountsSaaSPlugin implements Plugin
 {
@@ -32,7 +32,7 @@ class FilamentAccountsSaaSPlugin implements Plugin
     {
         if ($this->allowTenants) {
             $panel
-                ->tenant($this->useJetStreamTeamModel ? Jetstream::teamModel() : Helpers::loadTeamModelClass(), 'id')
+                ->tenant($this->useJetStreamTeamModel ? Jetstream::teamModel() : \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadTeamModelClass(), 'id')
                 ->tenantRegistration(CreateTeam::class);
         }
 

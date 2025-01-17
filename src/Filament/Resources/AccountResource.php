@@ -2,14 +2,12 @@
 
 namespace TomatoPHP\FilamentAccounts\Filament\Resources;
 
-use TomatoPHP\FilamentAccounts\Filament\Resources\AccountResource\Forms\AccountsForm;
-use TomatoPHP\FilamentAccounts\Filament\Resources\AccountResource\Tables\AccountsTable;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use TomatoPHP\FilamentAccounts\Filament\Resources\AccountResource\Relations\AccountRelations;
+
 
 class AccountResource extends Resource
 {
@@ -24,7 +22,7 @@ class AccountResource extends Resource
      */
     public static function getModel(): string
     {
-        return config('filament-accounts.model');
+        return  \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass();
     }
 
     public static function getNavigationGroup(): ?string
@@ -49,25 +47,22 @@ class AccountResource extends Resource
 
     public static function form(Form $form): Form
     {
-        return config('filament-accounts.accounts.form') ? config('filament-accounts.accounts.form')::make($form) : AccountsForm::make($form);
+        return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountFormResourceClass()::make($form);
     }
 
     public static function table(Table $table): Table
     {
-        return config('filament-accounts.accounts.table') ? config('filament-accounts.accounts.table')::make($table) : AccountsTable::make($table);
+        return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountTableResourceClass()::make($table);
     }
 
     public static function getRelations(): array
     {
-        return config('filament-accounts.relations') ? config('filament-accounts.relations')::get() :  AccountRelations::get();
+        return \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountRelationsResourceClass()::get();
     }
 
     public static function getPages(): array
     {
-        return config('filament-accounts.accounts.pages') ? config('filament-accounts.accounts.pages')::routes() : [
-            'index' => \TomatoPHP\FilamentAccounts\Filament\Resources\AccountResource\Pages\ListAccounts::route('/'),
-            'edit' => \TomatoPHP\FilamentAccounts\Filament\Resources\AccountResource\Pages\EditAccount::route('/{record}/edit')
-        ];
+        return  \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountPagesResourceClass()::routes();
     }
 
     public static function getEloquentQuery(): Builder
