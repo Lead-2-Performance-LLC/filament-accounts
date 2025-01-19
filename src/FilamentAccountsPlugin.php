@@ -28,12 +28,19 @@ class FilamentAccountsPlugin implements Plugin
     public bool $useImpersonate = false;
     public bool $useAPIs = false;
     public ?string $impersonateRedirect = '/app';
+    public bool $disableResources = false;
 
     private bool $isActive = false;
 
     public function getId(): string
     {
         return 'filament-accounts';
+    }
+
+    public function disableDefaultResources(): static
+    {
+        $this->disableResources = true;
+        return $this;
     }
 
     public function register(Panel $panel): void
@@ -44,7 +51,7 @@ class FilamentAccountsPlugin implements Plugin
             $this->isActive = true;
         }
 
-        if ($this->isActive) {
+        if ($this->isActive && !$this->disableResources) {
             $resources = [
                 \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountResourceClass()
             ];
