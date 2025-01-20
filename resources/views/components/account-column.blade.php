@@ -2,14 +2,19 @@
     $account = \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountModelClass()::find($getState());
     $tenant = \Filament\Facades\Filament::getTenant()?->id;
     $panel = \Filament\Facades\Filament::getCurrentPanel()->getId() ?? null;
-    $url = $tenant
-        ? \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountResourceClass()::getUrl('edit', [
-            'tenant' => $tenant,
-            'record' => $account->id,
-        ])
-        : \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountResourceClass()::getUrl('edit', [
-            'record' => $account->id,
-        ]);
+    if ($account) {
+        $url = $tenant
+            ? \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountResourceClass()::getUrl('edit', [
+                'tenant' => $tenant,
+                'record' => $account->id,
+            ])
+            : \TomatoPHP\FilamentAccounts\Facades\FilamentAccountsHelpers::loadAccountResourceClass()::getUrl('edit', [
+                'record' => $account->id,
+            ]);
+    } else {
+        $url = null;
+    }
+
 @endphp
 
 @if ($account)
@@ -26,4 +31,10 @@
             </div>
         </div>
     </a>
+@else
+    <div>
+        <div class="font-medium text-md">
+            {{ 'N/A' }}
+        </div>
+    </div>
 @endif
